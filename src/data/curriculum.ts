@@ -31,6 +31,14 @@ export type StepVisualType =
   | 'power-chord-diagram'
   | 'strumming-diagram';
 
+export interface StepAudioExample {
+  src: string;
+  title: string;
+  description: string;
+  toneLabel: 'Clean' | 'Overdrive';
+  bpm?: number;
+}
+
 export interface LessonStep {
   id: string;
   title: string;
@@ -42,6 +50,7 @@ export interface LessonStep {
   imageSrc?: string;
   imageAlt: string;
   imageCaption: string;
+  audioExample?: StepAudioExample;
   fretboardTitle?: string;
   fretboardDots?: FretDot[];
   fretRange?: [number, number];
@@ -73,6 +82,23 @@ export const LESSON_IMAGES = {
   pickHands: '/src/assets/images/guitar_pick_hands_1796562689842.jpg',
   headstock: '/src/assets/images/guitar_headstock_tuner_1796562690603.jpg',
   openChords: '/src/assets/images/guitar_open_chords_1796562689459.jpg',
+} as const;
+
+export const LESSON_AUDIO = {
+  l1OpenStrings: '/src/assets/audio/l1-open-strings.wav',
+  l2Downstrokes: '/src/assets/audio/l2-downstrokes.wav',
+  l2FirstNotes: '/src/assets/audio/l2-first-notes.wav',
+  l3TuningReference: '/src/assets/audio/l3-tuning-reference.wav',
+  l3FirstRiff: '/src/assets/audio/l3-first-riff.wav',
+  l4SpiderUp: '/src/assets/audio/l4-spider-up.wav',
+  l4AlternatePicking: '/src/assets/audio/l4-alternate-picking.wav',
+  l4SpiderDown: '/src/assets/audio/l4-spider-down.wav',
+  l5PowerChords: '/src/assets/audio/l5-power-chords.wav',
+  l5PalmMuting: '/src/assets/audio/l5-palm-muting.wav',
+  l5RockRiff: '/src/assets/audio/l5-rock-riff.wav',
+  l6EmAmChords: '/src/assets/audio/l6-em-am-chords.wav',
+  l6CDChords: '/src/assets/audio/l6-c-d-chords.wav',
+  l6FinalProgression: '/src/assets/audio/l6-final-progression.wav',
 } as const;
 
 export const CURRICULUM_LESSONS: Lesson[] = [
@@ -143,6 +169,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         imageSrc: LESSON_IMAGES.openChords,
         imageAlt: 'Электрогитара подключена к компактному учебному комбоусилителю',
         imageCaption: 'Чистый звук (Clean) позволяет сразу услышать любые неточности звукоизвлечения.',
+        audioExample: {
+          src: LESSON_AUDIO.l1OpenStrings,
+          title: 'Открытые струны E–A–D–G–B–E сверху вниз',
+          description: 'Эталонный перебор всех 6 открытых струн на чистом канале — сравните тембр и строй своей гитары.',
+          toneLabel: 'Clean',
+          bpm: 70,
+        },
         fretboardTitle: 'Открытые струны электрогитары (нажмите для прослушивания)',
         fretRange: [0, 5],
         defaultTone: 'clean',
@@ -226,6 +259,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'pick-angle-diagram',
         imageAlt: 'Схема угла атаки медиатора 15–25 градусов относительно струны',
         imageCaption: 'Небольшой наклон ребра медиатора убирает резкий щелчок и делает удар плавным.',
+        audioExample: {
+          src: LESSON_AUDIO.l2Downstrokes,
+          title: 'Ровные удары вниз по 6-й и 5-й струнам',
+          description: 'Послушайте одинаковую атаку и громкость каждого удара вниз в спокойном темпе.',
+          toneLabel: 'Clean',
+          bpm: 70,
+        },
         fretboardTitle: 'Упражнение: ровные удары вниз по 6-й и 5-й струнам',
         fretRange: [0, 5],
         defaultTone: 'clean',
@@ -264,6 +304,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         imageSrc: LESSON_IMAGES.pickHands,
         imageAlt: 'Округлённые пальцы левой руки зажимают струны возле порожков',
         imageCaption: 'Ладонь не касается нижней кромки грифа — между ней и грифом остаётся небольшой просвет.',
+        audioExample: {
+          src: LESSON_AUDIO.l2FirstNotes,
+          title: 'Первые зажатые ноты: 0 — 3 — 5 — 3 — 0',
+          description: 'Чистое звучание зажатых нот без дребезга на 6-й струне (Ми — Соль — Ля).',
+          toneLabel: 'Clean',
+          bpm: 75,
+        },
         fretboardTitle: 'Первые зажатые ноты на 6-й струне: 0 — 3 — 5 лады',
         fretRange: [0, 7],
         defaultTone: 'clean',
@@ -315,6 +362,12 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         imageSrc: LESSON_IMAGES.headstock,
         imageAlt: 'Пальцы аккуратно поворачивают хромированный колок электрогитары',
         imageCaption: 'Поворачивайте колок небольшими шагами, постоянно слушая изменение высоты тона.',
+        audioExample: {
+          src: LESSON_AUDIO.l3TuningReference,
+          title: 'Эталонный строй Standard E (E2–A2–D3–G3–B3–E4)',
+          description: 'Прослушайте правильную высоту каждой открытой струны перед настройкой по тюнеру.',
+          toneLabel: 'Clean',
+        },
         openTunerShortcut: true,
         checklist: [
           { id: 'l3-s1-c1', text: 'Открыли встроенный тюнер и проверили настройку 6-й струны (E2 · 82.4 Гц)' },
@@ -364,6 +417,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         imageSrc: LESSON_IMAGES.headstock,
         imageAlt: 'Настроенные струны электрогитары готовы к игре первой мелодии',
         imageCaption: 'Первая полноценная риффовая фраза на 6-й струне.',
+        audioExample: {
+          src: LESSON_AUDIO.l3FirstRiff,
+          title: 'Первая рок-фраза по табулатуре: 0–3–5 / 0–3–6–5',
+          description: 'Пример правильного ритма, паузы в середине фразы и перегруженного звучания.',
+          toneLabel: 'Overdrive',
+          bpm: 84,
+        },
         fretboardTitle: 'Рифф на 6-й струне: 0 — 3 — 5 — 6',
         fretRange: [0, 7],
         defaultTone: 'overdrive',
@@ -415,6 +475,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'spider-diagram',
         imageAlt: 'Схема упражнения «Паук» 1-2-3-4 по ладам 5-8',
         imageCaption: 'Каждый палец отвечает за свой лад и ставится близко к правому металлическому порожку.',
+        audioExample: {
+          src: LESSON_AUDIO.l4SpiderUp,
+          title: 'Хроматический ход «Паук» 1–2–3–4 (лады 5–8)',
+          description: 'Обратите внимание на ровные паузы между нотами и плавный переход с 6-й на 5-ю струну.',
+          toneLabel: 'Clean',
+          bpm: 72,
+        },
         fretboardTitle: 'Упражнение 1-2-3-4 на 6-й струне (лады 5–8)',
         fretRange: [4, 9],
         defaultTone: 'clean',
@@ -454,6 +521,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'pick-angle-diagram',
         imageAlt: 'Схема переменного штриха медиатором вниз и вверх',
         imageCaption: 'Короткое симметричное движение кисти вверх и вниз по дуге вокруг струны.',
+        audioExample: {
+          src: LESSON_AUDIO.l4AlternatePicking,
+          title: 'Переменный штрих (↓ ↑ ↓ ↑) по 4-й и 3-й струнам',
+          description: 'Слушайте одинаковую динамику ударов вниз и вверх — для практики можно замедлить до 0.75×.',
+          toneLabel: 'Clean',
+          bpm: 76,
+        },
         fretboardTitle: 'Переменный штрих по 4-й и 3-й струнам',
         fretRange: [4, 9],
         defaultTone: 'clean',
@@ -492,6 +566,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'spider-diagram',
         imageAlt: 'Схема обратного хода упражнения «Паук» от мизинца к указательному пальцу',
         imageCaption: 'При обратном ходе мизинец открывает фразу, а остальные пальцы уже ждут на своих ладах.',
+        audioExample: {
+          src: LESSON_AUDIO.l4SpiderDown,
+          title: 'Обратный хроматический ход 4–3–2–1 (лады 8–5)',
+          description: 'Чёткое снятие пальцев по одному на 1-й и 2-й струнах без лишних призвуков.',
+          toneLabel: 'Clean',
+          bpm: 74,
+        },
         fretboardTitle: 'Обратный ход 4-3-2-1 на 1-й и 2-й струнах',
         fretRange: [4, 9],
         defaultTone: 'clean',
@@ -544,6 +625,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'power-chord-diagram',
         imageAlt: 'Схема аппликатуры пауэр-аккорда G5 и правильного глушения лишних струн',
         imageCaption: 'Указательный палец зажимает басовую ноту и одновременно мягко глушит тонкие струны.',
+        audioExample: {
+          src: LESSON_AUDIO.l5PowerChords,
+          title: 'Звучание пауэр-аккордов G5 → A5 → E5',
+          description: 'Плотный квинтаккорд с перегрузом: звучат только басовые струны, тонкие надёжно заглушены.',
+          toneLabel: 'Overdrive',
+          bpm: 92,
+        },
         fretboardTitle: 'Пауэр-аккорд G5 (6-я: 3 лад, 5-я: 5 лад, 4-я: 5 лад)',
         fretRange: [1, 8],
         defaultTone: 'overdrive',
@@ -580,6 +668,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'power-chord-diagram',
         imageAlt: 'Схема положения ребра правой ладони в зоне бриджа для Palm Muting',
         imageCaption: 'Оптимальная точка глушения — точно на стыке сёдел бриджа и струн.',
+        audioExample: {
+          src: LESSON_AUDIO.l5PalmMuting,
+          title: 'Контраст Palm Muting и открытых акцентов (E5 / G5)',
+          description: 'Услышьте разницу между короткими глушёными ударами (PM) и ярким открытым акцентом.',
+          toneLabel: 'Overdrive',
+          bpm: 96,
+        },
         fretboardTitle: 'Аккорд E5 с глушением Palm Muting (PM)',
         fretRange: [0, 5],
         defaultTone: 'overdrive',
@@ -619,6 +714,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'power-chord-diagram',
         imageAlt: 'Схема переходов рок-риффа по пауэр-аккордам E5, G5 и A5',
         imageCaption: 'Перенос одной и той же формы квинтаккорда вдоль 6-й и 5-й струн.',
+        audioExample: {
+          src: LESSON_AUDIO.l5RockRiff,
+          title: 'Полный рок-рифф E5 → G5 → A5 → G5 → E5',
+          description: 'Два слитных круга упражнения с перегрузом — включите «Повтор», чтобы играть поверх примера.',
+          toneLabel: 'Overdrive',
+          bpm: 96,
+        },
         fretboardTitle: 'Рок-рифф: E5 → G5 → A5 → G5',
         fretRange: [0, 8],
         defaultTone: 'overdrive',
@@ -685,6 +787,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         imageSrc: LESSON_IMAGES.openChords,
         imageAlt: 'Открытый аккорд на чистом звуке электрогитары',
         imageCaption: 'На электрогитаре мягкое касание медиатором раскрывает прозрачное звучание аккордов.',
+        audioExample: {
+          src: LESSON_AUDIO.l6EmAmChords,
+          title: 'Открытые минорные аккорды Em и Am',
+          description: 'Прослушайте прозрачное звучание всех струн в аккордах Em и Am и плавную смену между ними.',
+          toneLabel: 'Clean',
+          bpm: 76,
+        },
         fretboardTitle: 'Аппликатура аккорда Am (Ля минор)',
         fretRange: [0, 5],
         defaultTone: 'clean',
@@ -741,6 +850,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'strumming-diagram',
         imageAlt: 'Схема базового ритмического боя на 4 доли',
         imageCaption: 'Правая рука постоянно двигается как маятник в ритме, даже когда не касается струн.',
+        audioExample: {
+          src: LESSON_AUDIO.l6CDChords,
+          title: 'Открытые мажорные аккорды C и D',
+          description: 'Сравните чистоту звучания аккордов До мажор (от 5-й струны) и Ре мажор (от 4-й струны).',
+          toneLabel: 'Clean',
+          bpm: 80,
+        },
         fretboardTitle: 'Аппликатура аккорда C (До мажор)',
         fretRange: [0, 5],
         defaultTone: 'clean',
@@ -795,6 +911,13 @@ export const CURRICULUM_LESSONS: Lesson[] = [
         visualType: 'strumming-diagram',
         imageAlt: 'Схема маятникового боя для финального аккордового квадрата',
         imageCaption: 'Уверенная работа правой руки — фундамент любой ритм-гитары.',
+        audioExample: {
+          src: LESSON_AUDIO.l6FinalProgression,
+          title: 'Финальный квадрат Em → C → Am → D базовым боем',
+          description: 'Эталонное исполнение ритмического рисунка ↓ — ↓↑ — ↑↓↑ на чистом канале.',
+          toneLabel: 'Clean',
+          bpm: 78,
+        },
         fretboardTitle: 'Финальная прогрессия: Em → C → Am → D',
         fretRange: [0, 5],
         defaultTone: 'clean',

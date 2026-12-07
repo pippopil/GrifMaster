@@ -10,6 +10,7 @@ import {
 import type { Lesson } from '../data/curriculum';
 import type { AmpTone } from '../utils/audioEngine';
 import type { ProgressState } from '../utils/curriculumProgress';
+import { AudioPlayer } from './AudioPlayer';
 import { InteractiveFretboard } from './InteractiveFretboard';
 import { StepIllustration } from './StepIllustration';
 import { TablaturePlayer } from './TablaturePlayer';
@@ -194,6 +195,17 @@ export function LessonWorkspaceView({
               </div>
             )}
           </div>
+
+          {/* Audio example player for listening to the correct exercise sound */}
+          {step.audioExample && (
+            <AudioPlayer
+              src={step.audioExample.src}
+              title={step.audioExample.title}
+              description={step.audioExample.description}
+              toneLabel={step.audioExample.toneLabel}
+              bpm={step.audioExample.bpm}
+            />
+          )}
 
           {/* Interactive Fretboard when the step includes playable notes/chords */}
           {step.fretboardDots && (
